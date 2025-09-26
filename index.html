@@ -1,92 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nurse Scheduling System</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <nav class="navbar">
-        <div class="nav-logo">
-            <img src="https://img.icons8.com/fluency/48/nurse-female.png" alt="Nurse" style="vertical-align:middle; margin-right:8px; width:32px; height:32px;">
-            Nurse Shift Scheduler
-        </div>
-        <ul class="nav-links">
-            <li><a href="#" data-page="dashboard" class="nav-link active">Dashboard</a></li>
-            <li><a href="#" data-page="nurses" class="nav-link">Nurses</a></li>
-            <li><a href="#" data-page="shifts" class="nav-link">Shift Assignment</a></li>
-            <li><a href="#" data-page="wards" class="nav-link">Wards</a></li>
-        </ul>
+      <div class="nav-logo">
+        <img
+          src="https://img.icons8.com/fluency/48/nurse-female.png"
+          alt="Nurse"
+          style="
+            vertical-align: middle;
+            margin-right: 8px;
+            width: 32px;
+            height: 32px;
+          "
+        />
+        Nurse Shift Scheduler
+      </div>
+      <ul class="nav-links">
+        <li>
+          <a href="#" data-page="dashboard" class="nav-link active"
+            >Dashboard</a
+          >
+        </li>
+        <li><a href="#" data-page="nurses" class="nav-link">Nurses</a></li>
+        <li>
+          <a href="#" data-page="shifts" class="nav-link">Shift Assignment</a>
+        </li>
+        <li><a href="#" data-page="wards" class="nav-link">Wards</a></li>
+      </ul>
     </nav>
     <main>
-        <div class="hero-banner">
-            <h1>Welcome to the Nurse Shift Scheduling System</h1>
-            <p>Efficiently manage nurse shifts, assignments, and ward coverage with a beautiful, easy-to-use interface.</p>
-        </div>
-        <section id="dashboard" class="page-section active">
-            <h2>Dashboard</h2>
-            <div class="calendar-view">
-                <!-- Placeholder calendar grid -->
-            </div>
-        </section>
-        <section id="nurses" class="page-section">
-            <h2>Nurses</h2>
-            <div class="nurse-controls">
-                <input type="text" id="nurse-search" placeholder="Search nurses...">
-                <select id="nurse-filter">
-                    <option value="all">All Wards</option>
-                </select>
-            </div>
-            <table class="nurse-table">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>ID</th>
-                        <th>Ward</th>
-                        <th>Shift</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Placeholder nurse rows -->
-                </tbody>
-            </table>
-        </section>
-        <section id="shifts" class="page-section">
-            <h2>Shift Assignment</h2>
-            <div class="shift-card">
-                <form id="shift-form">
-    
-    <label for="nurse-select">Select Nurse:</label>
-    <select id="nurse-select" required>
-        </select>
-    
-    <label for="ward-select">Select Ward:</label>
-    <select id="ward-select" required>
-        </select>
-    
-    <label for="shift-select">Select Shift:</label>
-    <select id="shift-select" required>
-        <option value="Day">Day</option>
-        <option value="Night">Night</option>
-        <option value="Evening">Evening</option>
-    </select>
-    
-    <label for="date-select">Select Date:</label>
-    <input type="date" id="date-select" required>
-    
-    <button type="submit" class="assign-btn">Assign Shift</button>
+      <div class="hero-banner">
+        <h1>Welcome to the Nurse Shift Scheduling System</h1>
+        <p>
+          Efficiently manage nurse shifts, assignments, and ward coverage with a
+          beautiful, easy-to-use interface.
+        </p>
+      </div>
+      <section id="dashboard" class="page-section active">
+        <h2>Dashboard</h2>
+        
 
-</form>
-            </div>
+          <div class="dashboard-controls">
+            <label for="dashboard-date-picker">Select Date:</label>
+            <input type="date" id="dashboard-date-picker" />
+          </div>
+
+          <div class="calendar-view"></div>
         </section>
-        <section id="wards" class="page-section">
-            <h2>Wards</h2>
-            <div class="ward-grid">
-                <!-- Placeholder ward cards -->
-            </div>
-        </section>
+        <div class="calendar-view">
+          <!-- Placeholder calendar grid -->
+        </div>
+      </section>
+      <section id="nurses" class="page-section">
+        <h2>Nurses</h2>
+        <div class="nurse-controls">
+          <input type="text" id="nurse-search" placeholder="Search nurses..." />
+          <select id="nurse-filter">
+            <option value="all">All Wards</option>
+          </select>
+        </div>
+        <table class="nurse-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>ID</th>
+              <th>Ward</th>
+              <th>Shift</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Placeholder nurse rows -->
+          </tbody>
+        </table>
+      </section>
+      <section id="shifts" class="page-section">
+        <h2>Shift Assignment</h2>
+        <div class="shift-card">
+          <form id="shift-form">
+            <label for="nurse-select">Select Nurse:</label>
+            <select id="nurse-select" required></select>
+
+            <label for="ward-select">Select Ward:</label>
+            <select id="ward-select" required></select>
+
+            <label for="shift-select">Select Shift:</label>
+            <select id="shift-select" required>
+              <option value="Day">Day</option>
+              <option value="Night">Night</option>
+              <option value="Evening">Evening</option>
+            </select>
+
+            <label for="date-select">Select Date:</label>
+            <input type="date" id="date-select" required />
+
+            <button type="submit" class="assign-btn">Assign Shift</button>
+          </form>
+        </div>
+      </section>
+      <section id="wards" class="page-section">
+        <h2>Wards</h2>
+        <div class="ward-grid">
+          <!-- Placeholder ward cards -->
+        </div>
+      </section>
     </main>
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
